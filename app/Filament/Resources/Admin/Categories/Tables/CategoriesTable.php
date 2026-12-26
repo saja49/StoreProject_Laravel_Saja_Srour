@@ -17,8 +17,9 @@ class CategoriesTable
                 TextColumn::make('user_id')
                     ->numeric()
                     ->sortable(),
-                TextColumn::make('name')
-                    ->searchable(),
+               TextColumn::make('name')
+                    ->searchable()
+                    ->sortable(),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

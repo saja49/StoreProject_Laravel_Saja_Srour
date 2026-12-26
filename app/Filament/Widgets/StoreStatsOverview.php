@@ -20,6 +20,8 @@ class StoreStatsOverview extends StatsOverviewWidget
 
             Stat::make('Total Stock Quantity', (int) Product::sum('quantity'))
                 ->description('Total items available'),
+
+            Stat::make('Total Users', \App\Models\User::count()),
         ];
     }
 }

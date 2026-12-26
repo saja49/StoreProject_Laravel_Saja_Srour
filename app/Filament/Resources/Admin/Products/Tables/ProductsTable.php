@@ -19,7 +19,8 @@ class ProductsTable
                     ->sortable()
                     ->searchable(),
                 TextColumn::make('name')
-                    ->searchable(),
+                    ->searchable()
+                    ->sortable(),
                 TextColumn::make('quantity')
                     ->numeric()
                     ->sortable(),
