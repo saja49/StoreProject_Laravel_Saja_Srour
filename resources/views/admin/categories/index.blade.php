@@ -1,7 +1,11 @@
 @extends('layouts.admin')
 
 @section('content')
-    <div class="py-5  ">
+    <div class="py-5">
+        <div class="d-flex justify-content-start mb-3">
+            <a href="{{ url('categories/create') }}" class="btn btn-secondary">أضف صنف جديد</a>
+        </div>
+
         <table class="table">
             <thead>
                 <tr>
@@ -23,5 +27,6 @@
                 @endforeach
             </tbody>
         </table>
+        {{ $categories->links() }}
     </div>
 @endsection

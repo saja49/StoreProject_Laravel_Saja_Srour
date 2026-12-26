@@ -2,15 +2,20 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Category;
+use App\Models\Admin\Category;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 
 class CategoryController extends Controller
 {
+    public function __construct()
+     {
+         $this->middleware('auth');
+     }
   public function index()
     {
-        $categories = Category::all();
+        $categories = Category::where('user_id', Auth::id())->orderBy('created_at', 'desc')->paginate(3);
         return view('admin.categories.index', compact('categories'));
     }
 
@@ -35,12 +40,12 @@ class CategoryController extends Controller
         $categories = new Category;
 
         $categories->name = $request->name;
+        $categories->user_id = Auth::id();
 
         $categories->save();
 
-        return redirect()->back();
+        return redirect('categories');
     }
-
     /**
      * Show the form for editing the specified resource.
      *
